@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Object Classification System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div class="card">
+
+            <h1>AI Object Classification System</h1>
+
+            <p class="subtitle">
+                Upload an image and the AI model will identify the object inside the picture.
+            </p>
+
+            <div class="status-box">
+                Model Status: <strong>{{ model_status }}</strong>
+            </div>
+
+            <div class="upload-box">
+                <input type="file" id="imageInput" accept="image/*">
+
+                <button onclick="uploadImage()">
+                    Upload and Predict
+                </button>
+            </div>
+
+            <div id="previewBox" class="preview-box" style="display: none;">
+                <h3>Uploaded Image</h3>
+                <img id="previewImage" src="" alt="Uploaded Image">
+            </div>
+
+            <div id="resultBox" class="result-box" style="display: none;">
+                <h2>Prediction Result</h2>
+
+                <p>
+                    Object:
+                    <span id="predictionText"></span>
+                </p>
+
+                <p>
+                    Confidence:
+                    <span id="confidenceText"></span>%
+                </p>
+            </div>
+
+            <div id="errorBox" class="error-box" style="display: none;"></div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
